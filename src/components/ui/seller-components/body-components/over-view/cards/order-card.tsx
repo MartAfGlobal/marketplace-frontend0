@@ -6,8 +6,6 @@ import UsableCard from "./cardUse";
 import redPointerIcon from "@/assets/Seller/redPointer.png";
 import greenPointerIcon from "@/assets/Seller/greenPointer.png";
 import PlanIcon from "@/assets/Seller/plane.png";
-import whitePointer from "@/assets/Seller/WhitePointer.svg";
-import whitePointeruP from "@/assets/Seller/WhitePointer.png";
 import whitePlane from "@/assets/Seller/whitePlane.png";
 import { useSelector } from "react-redux";
 import {
@@ -49,7 +47,7 @@ export default function OrderCard({ analytics }: { analytics: any }) {
   return (
     <>
       {isIncomplete ? (
-        <UsableCard title="Orders">
+        <UsableCard title="Orders" isDisabled>
           {/* Top Section */}
 
           <div className="flex min-h-[152px] flex-col">
@@ -66,16 +64,9 @@ export default function OrderCard({ analytics }: { analytics: any }) {
               <div className="w-full max-w-c46">
                 <div className="flex justify-between items-center w-full h-4">
                   <span className="font-MontserratMedium text-c12">0</span>
-                  <Image
-                    src={whitePointeruP}
-                    alt="up"
-                    width={16.5}
-                    height={9}
-                  />
                 </div>
                 <div className="flex items-center justify-between w-full h-4">
                   <span className="font-MontserratMedium text-c12">0</span>
-                  <Image src={whitePointer} alt="down" width={16.5} height={9} />
                 </div>
               </div>
             </div>
@@ -100,7 +91,7 @@ export default function OrderCard({ analytics }: { analytics: any }) {
           </div>
         </UsableCard>
       ) : (
-        <UsableCard title="Orders">
+        <UsableCard title="Orders" isDisabled={total <= 0}>
           {/* Top Section */}
 
           <div className="flex min-h-[152px] flex-col">
@@ -114,17 +105,19 @@ export default function OrderCard({ analytics }: { analytics: any }) {
                   <span className="font-MontserratMedium text-c12">
                     {changeAmount.toLocaleString()}
                   </span>
-                  <Image
-                    src={changeDirection === "up" ? greenPointerIcon : redPointerIcon}
-                    alt={changeDirection}
-                    title={
-                      orderDifference < 0
-                        ? `${changeAmount} fewer orders than yesterday`
-                        : `${changeAmount} more orders than yesterday`
-                    }
-                    width={16.5}
-                    height={9}
-                  />
+                  {total > 0 && (
+                    <Image
+                      src={changeDirection === "up" ? greenPointerIcon : redPointerIcon}
+                      alt={changeDirection}
+                      title={
+                        orderDifference < 0
+                          ? `${changeAmount} fewer orders than yesterday`
+                          : `${changeAmount} more orders than yesterday`
+                      }
+                      width={16.5}
+                      height={9}
+                    />
+                  )}
                 </div>
               </div>
             </div>

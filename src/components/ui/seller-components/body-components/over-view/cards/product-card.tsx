@@ -46,7 +46,7 @@ export default function ProductStockCard({ analytics }: { analytics: any }) {
       {/* Desktop Card */}
       <div className="hidden lg:block">
         {isIncomplete ? (
-          <UsableCard title="Products available">
+          <UsableCard title="Products available" isDisabled>
             <div className="flex items-center gap-2.5 text-000000/10">
               <div className="h-fit w-fit flex-shrink-0">
                 <Image src={EmptyProductBox} alt="box" width={19.5} height={20.99} />
@@ -67,7 +67,7 @@ export default function ProductStockCard({ analytics }: { analytics: any }) {
             </div>
           </UsableCard>
         ) : (
-          <UsableCard title="Products available">
+          <UsableCard title="Products available" isDisabled={totalProducts <= 0}>
             <div className="flex items-center gap-2.5">
               <div className="h-fit w-fit flex-shrink-0">
                 <Image src={ProductBox} alt="box" width={19.5} height={20.99} />

@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import Logo from "@/assets/images/logo.svg";
+import Logo from "@/assets/Logos/Digital/SVGs/icon-64px-primary.svg";
 import { usePublicSettings } from "@/helpers/usePublicSettings";
 
 /**

@@ -24,7 +24,7 @@ export default function NavigationBar() {
   const pathname = usePathname();
 
   return (
-    <nav className="text-white font-MontserratSemiBold text-sm flex gap-6 relative">
+    <nav className="text-white font-MontserratSemiBold text-xs lg:text-sm flex gap-2 lg:gap-6 relative">
       {navItems.map((item) => {
         const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
 
@@ -34,7 +34,7 @@ export default function NavigationBar() {
             href={item.href}
             className="relative flex flex-col items-center justify-center h-18 cursor-pointer"
           >
-            <p className="flex items-center gap-2">
+            <p className="flex items-center gap-1 lg:gap-2">
               <Image
                 src={item.icon}
                 alt={item.label}

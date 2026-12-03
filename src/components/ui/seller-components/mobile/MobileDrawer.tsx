@@ -23,7 +23,7 @@ import { RootState } from "@/store";
 import { useLogout } from "@/utils/logout";
 import LogoutConfirmModal from "@/components/ui/Modals/LogoutConfirmModal";
 
-import Logo from "@/assets/Logos/authLogo.svg";
+import Logo from "@/assets/Logos/Digital/SVGs/Logo-horizontal-primary-no-tagline.svg";
 import OverviewIcon from "@/assets/Seller/overview.png";
 import ProductIcon from "@/assets/Seller/product.png";
 import OrderIcon from "@/assets/Seller/orders.png";
@@ -115,8 +115,8 @@ export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
             <div className="flex flex-col h-full p-6 md:p-8">
               {/* Header */}
               <div className="flex justify-between items-center mb-11">
-                <Link href="/dashboard/seller/overview" className="flex items-center  gap-2">
-                  <Image src={Logo} alt="Logo" width={39.27} height={32} />
+                <Link href="/dashboard/seller/overview" className="flex items-center">
+                  <Image src={Logo} alt="Martaf" width={145} height={56} />
                 </Link>
                 <button onClick={onClose} className="p-2 -mr-2">
                   <X size={38} className="text-black" />

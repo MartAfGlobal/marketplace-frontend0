@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import Logo from "@/assets/images/logo.svg";
+import Logo from "@/assets/Logos/Digital/SVGs/icon-64px-white.svg";
 import Amico from "@/assets/icons/amico.png";
 
 import type { Metadata } from "next";

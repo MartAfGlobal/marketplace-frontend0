@@ -879,6 +879,7 @@ export type UserAddressProps = {
 export interface UsableCardProps {
   title: string;
   children: ReactNode;
+  isDisabled?: boolean;
 }
 
 interface NavigationBarProps {

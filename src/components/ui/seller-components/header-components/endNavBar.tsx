@@ -60,14 +60,14 @@ export default function EndNav() {
 
   return (
     <nav className="flex items-center gap-6">
-      <div className="md:flex items-center gap-2 hidden ">
+      <div className="lg:flex items-center gap-2 hidden ">
         <h1 className="text-ffffff font-MontserratMedium text-base">EN</h1>
         <Image src={NigeriaFlag} alt="NigeriaFlag" width={24} height={24} />
         <button>
           <Image src={DropIcon} alt="DropIcon" width={16.5} height={9} />
         </button>
       </div>
-      <div className="md:flex items-center gap-3 hidden">
+      <div className="lg:flex items-center gap-3 hidden">
         <NotificationButton
           size={24}
           image={Notification}

@@ -16,24 +16,26 @@ interface OrdersChartPoint {
 }
 
 const defaultData = [
-  { month: "Jan", line1: 502, line2: 500, line3: 504 },
-  { month: "Feb", line1: 496, line2: 504, line3: 498 },
-  { month: "Mar", line1: 508, line2: 495, line3: 506 },
-  { month: "Apr", line1: 502, line2: 507, line3: 501 },
-  { month: "May", line1: 495, line2: 503, line3: 496 },
-  { month: "Jun", line1: 507, line2: 498, line3: 505 },
-  { month: "Jul", line1: 501, line2: 506, line3: 502 },
-  { month: "Aug", line1: 499, line2: 502, line3: 497 },
-  { month: "Sept", line1: 506, line2: 497, line3: 504 },
-  { month: "Oct", line1: 503, line2: 508, line3: 500 },
-  { month: "Nov", line1: 497, line2: 501, line3: 502 },
-  { month: "Dec", line1: 505, line2: 499, line3: 506 },
+  { month: "Jan", line1: null, line2: null, line3: null },
+  { month: "Feb", line1: null, line2: null, line3: null },
+  { month: "Mar", line1: null, line2: null, line3: null },
+  { month: "Apr", line1: null, line2: null, line3: null },
+  { month: "May", line1: null, line2: null, line3: null },
+  { month: "Jun", line1: null, line2: null, line3: null },
+  { month: "Jul", line1: null, line2: null, line3: null },
+  { month: "Aug", line1: null, line2: null, line3: null },
+  { month: "Sept", line1: null, line2: null, line3: null },
+  { month: "Oct", line1: null, line2: null, line3: null },
+  { month: "Nov", line1: null, line2: null, line3: null },
+  { month: "Dec", line1: null, line2: null, line3: null },
 ];
 
 export default function MultiLineZigZagChart({
   data,
+  isEmpty = false,
 }: {
   data?: OrdersChartPoint[];
+  isEmpty?: boolean;
 }) {
   const isIncomplete = useSelector((state: any) => state.seller.isIncomplete);
   const chartData = data ?? defaultData;
@@ -53,7 +55,7 @@ export default function MultiLineZigZagChart({
     <>
     {isIncomplete ? (
 
-      <div className="seller-overview-panel w-full h-[230px] mt-4 lg:mt-c32 overflow-x-auto scrollbar-hide">
+      <div className="seller-overview-panel w-full h-[230px] mt-4 lg:mt-[22px] overflow-x-auto scrollbar-hide">
         <div className="min-w-[700px] h-full">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
@@ -99,37 +101,41 @@ export default function MultiLineZigZagChart({
                 tickFormatter={data ? undefined : (_, index) => (index % 2 === 0 ? "500" : "")}
                 allowDecimals={false}
               />
-              <Line
-                type="linear"
-                dataKey="line1"
-                stroke="#947FFF"
-                strokeWidth={2}
-                dot={false}
-                activeDot={false}
-              />
-              <Line
-                type="linear"
-                dataKey="line2"
-                stroke="#6A0DAD"
-                strokeWidth={2}
-                dot={false}
-                activeDot={false}
-              />
-              <Line
-                type="linear"
-                dataKey="line3"
-                stroke="#947FFF80"
-                strokeWidth={2}
-                dot={false}
-                activeDot={false}
-              />
+              {data && (
+                <>
+                  <Line
+                    type="linear"
+                    dataKey="line1"
+                    stroke={isEmpty ? "#C4C4C4" : "#6A0DAD"}
+                    strokeWidth={2}
+                    dot={false}
+                    activeDot={false}
+                  />
+                  <Line
+                    type="linear"
+                    dataKey="line2"
+                    stroke={isEmpty ? "#C4C4C4" : "#947FFF"}
+                    strokeWidth={2}
+                    dot={false}
+                    activeDot={false}
+                  />
+                  <Line
+                    type="linear"
+                    dataKey="line3"
+                    stroke={isEmpty ? "#C4C4C4" : "#947FFF"}
+                    strokeWidth={2}
+                    dot={false}
+                    activeDot={false}
+                  />
+                </>
+              )}
             </LineChart>
           </ResponsiveContainer>
         </div>
       </div>
     ):(
 
-      <div className="seller-overview-panel w-full h-[158px] mt-8 bg-ffffff overflow-x-auto scrollbar-hide">
+      <div className="seller-overview-panel w-full h-[158px] mt-8 lg:mt-[22px] bg-ffffff overflow-x-auto scrollbar-hide">
         <div className="W-full h-full  min-w-113.75">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
@@ -175,30 +181,34 @@ export default function MultiLineZigZagChart({
                 tickFormatter={data ? undefined : (_, index) => (index % 2 === 0 ? "500" : "")}
                 allowDecimals={false}
               />
-              <Line
-                type="linear"
-                dataKey="line1"
-                stroke="#947FFF"
-                strokeWidth={2}
-                dot={false}
-                activeDot={false}
-              />
-              <Line
-                type="linear"
-                dataKey="line2"
-                stroke="#6A0DAD"
-                strokeWidth={2}
-                dot={false}
-                activeDot={false}
-              />
-              <Line
-                type="linear"
-                dataKey="line3"
-                stroke="#947FFF80"
-                strokeWidth={2}
-                dot={false}
-                activeDot={false}
-              />
+              {data && (
+                <>
+                  <Line
+                    type="linear"
+                    dataKey="line1"
+                    stroke={isEmpty ? "#C4C4C4" : "#6A0DAD"}
+                    strokeWidth={2}
+                    dot={false}
+                    activeDot={false}
+                  />
+                  <Line
+                    type="linear"
+                    dataKey="line2"
+                    stroke={isEmpty ? "#C4C4C4" : "#947FFF"}
+                    strokeWidth={2}
+                    dot={false}
+                    activeDot={false}
+                  />
+                  <Line
+                    type="linear"
+                    dataKey="line3"
+                    stroke={isEmpty ? "#C4C4C4" : "#947FFF"}
+                    strokeWidth={2}
+                    dot={false}
+                    activeDot={false}
+                  />
+                </>
+              )}
             </LineChart>
           </ResponsiveContainer>
         </div>

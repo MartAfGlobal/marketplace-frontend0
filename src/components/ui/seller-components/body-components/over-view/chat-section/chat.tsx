@@ -19,6 +19,7 @@ import {
   ResponsiveContainer,
   Tooltip,
   CartesianGrid,
+  ReferenceLine,
 } from "recharts";
 import FullFilterButton from "../../../tables/Filters/full-filterButton";
 import FilterModal from "../../../tables/Filters/filter-modal";
@@ -122,6 +123,12 @@ export default function SalesChart() {
 
     return MONTHS.map((month) => ({ month, sales: 0 }));
   }, [orders, period]);
+  const maxSales = Math.max(0, ...chartData.map((item) => item.sales));
+  const yAxisMax = Math.max(7, Math.ceil(maxSales / 7) * 7);
+  const yAxisTicks = Array.from(
+    { length: 8 },
+    (_, index) => (yAxisMax / 7) * index,
+  );
 
   return (
     <>
@@ -213,7 +220,7 @@ export default function SalesChart() {
               )}
             </div>
           )}
-          <div className="w-full h-83  text-c12 font-MontserratNormal cursor-pointer">
+          <div className="w-full h-[310px] text-c12 font-MontserratNormal cursor-pointer">
             <ResponsiveContainer
               width="100%"
               height="100%"
@@ -225,24 +232,24 @@ export default function SalesChart() {
               >
                 {/* gradient */}
 
-                <CartesianGrid stroke="#E6E6E6" vertical={false} />
-
                 <XAxis
                   dataKey="month"
                   axisLine={false}
                   tickLine={false}
                   tickMargin={10}
                   scale="band"
-                  padding={{ left: -30, right: 0 }}
+                  padding={{ left: 4.35, right: 0 }}
                   interval={0}
                 />
 
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  domain={[0, "dataMax + 5"]}
-                  tickMargin={30}
-                  tickCount={6}
+                  tickSize={6}
+                  width={28.26}
+                  domain={[0, yAxisMax]}
+                  tickMargin={13.26}
+                  ticks={yAxisTicks}
                   allowDecimals={false}
                 />
 
@@ -255,6 +262,17 @@ export default function SalesChart() {
                   activeDot={false}
                   fill="url(#colorSales)"
                   fillOpacity={1}
+                />
+
+                <CartesianGrid
+                  stroke="#E6E6E6"
+                  vertical={false}
+                  horizontalValues={yAxisTicks}
+                />
+                <ReferenceLine
+                  y={yAxisTicks[yAxisTicks.length - 2]}
+                  stroke="#E6E6E6"
+                  strokeWidth={1}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -348,7 +366,7 @@ export default function SalesChart() {
               )}
             </div>
           )}
-          <div className="w-full h-83  text-c12 font-MontserratNormal cursor-pointer">
+          <div className="w-full h-[310px] text-c12 font-MontserratNormal cursor-pointer">
             <ResponsiveContainer
               width="100%"
               height="100%"
@@ -370,24 +388,24 @@ export default function SalesChart() {
                   </linearGradient>
                 </defs>
 
-                <CartesianGrid stroke="#E6E6E6" vertical={false} />
-
                 <XAxis
                   dataKey="month"
                   axisLine={false}
                   tickLine={false}
                   tickMargin={10}
                   scale="band"
-                  padding={{ left: -30, right: 0 }}
+                  padding={{ left: 4.35, right: 0 }}
                   interval={0}
                 />
 
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  domain={[0, "dataMax + 5"]}
-                  tickMargin={30}
-                  tickCount={6}
+                  tickSize={6}
+                  width={28.26}
+                  domain={[0, yAxisMax]}
+                  tickMargin={13.26}
+                  ticks={yAxisTicks}
                   allowDecimals={false}
                 />
 
@@ -396,12 +414,23 @@ export default function SalesChart() {
                 <Area
                   type="monotone"
                   dataKey="sales"
-                  stroke="#FF9B73"
+                  stroke={maxSales > 0 ? "#FF9B73" : "transparent"}
                   strokeWidth={1}
                   dot={false}
                   activeDot={false}
                   fill="url(#colorSales)"
                   fillOpacity={1}
+                />
+
+                <CartesianGrid
+                  stroke="#E6E6E6"
+                  vertical={false}
+                  horizontalValues={yAxisTicks}
+                />
+                <ReferenceLine
+                  y={yAxisTicks[yAxisTicks.length - 2]}
+                  stroke="#E6E6E6"
+                  strokeWidth={1}
                 />
               </AreaChart>
             </ResponsiveContainer>

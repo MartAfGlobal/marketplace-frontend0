@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Logo from "@/assets/images/logo.svg";
+import Logo from "@/assets/Logos/Digital/SVGs/Logo-horizontal-white-no-tagline.svg";
 import handburger from "@/assets/headerIcon/mobileHandB.svg";
 import Link from "next/link";
 import SearchInput from "@/components/ui/landindPage/Header/SearchInput";
@@ -199,9 +199,8 @@ export default function Header() {
           className="w-full bg-6a0dad hidden h-20 px-8 justify-center lg:px-14 py-4 lg:flex gap-4 items-center lg:justify-between"
         >
           {/* logo area */}
-          <Link href="/" className="flex items-center gap-3">
-            <Image src={Logo} alt="Logo" width={40} height={32.59} />
-            <h1 className="font-MontserratBold text-2xl text-ffffff">MARTAF</h1>
+          <Link href="/" className="flex items-center">
+            <Image src={Logo} alt="Martaf" width={170} height={66} />
           </Link>
 
           {changeSearch ? (
@@ -287,11 +286,8 @@ export default function Header() {
               <Image src={handburger} alt="categories" width={24} height={18} />
             </button>
 
-            <Link href="/" className="flex items-center gap-2">
-              <Image src={Logo} alt="Logo" width={27.04} height={22.03} />
-              <h1 className="font-MontserratBold text-c16 text-ffffff">
-                MARTAF
-              </h1>
+            <Link href="/" className="flex items-center">
+              <Image src={Logo} alt="Martaf" width={110} height={43} />
             </Link>
           </div>
 

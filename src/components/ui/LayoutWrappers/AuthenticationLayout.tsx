@@ -5,7 +5,8 @@
 import React from "react";
 import { AuthenticationLayoutProps } from "@/types/global";
 import Image from "next/image";
-import authLogo from "@/assets/Logos/authLogo.svg";
+import authLogo from "@/assets/Logos/Digital/SVGs/Logo-horizontal-primary-no-tagline.svg"
+import adminLogo from "@/assets/Logos/Digital/SVGs/Logo-horizontal-primary-no-tagline.svg";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -30,8 +31,14 @@ export default function AuthenticationLayout({
         className="fixed py-6 md:py-c40 z-40 items-center bg-ffffff   w-full md:justify-start md:pl-c40   flex justify-center h-13 md:translate-0" 
       >
         <Link href="/" className="flex items-center gap-2 md:gap-4">
-          <Image src={authLogo} alt="Logo" width={34.36} height={28} />
-          <p className=" font-MontserratBold text-6a0dad text-c20">MARTAF</p>
+          {userType === "admin" ? (
+            <Image src={adminLogo} alt="Martaf" width={140} height={54} />
+          ) : (
+            <>
+              <Image src={authLogo} alt="Logo" width={140} height={54} />
+             
+            </>
+          )}
         </Link>
       </motion.div>
 

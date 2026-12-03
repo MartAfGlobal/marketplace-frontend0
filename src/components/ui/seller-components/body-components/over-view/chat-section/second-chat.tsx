@@ -16,7 +16,7 @@ interface SecondChatProps {
 }
 
 const filterOptions = ["This Week", "This Month", "This Year"];
-const COLORS = ["#A65CCC", "#947FFF", "#B3A3FF", "#6A0DAD80", "#E1D5FF"];
+const COLORS = ["#6A0DAD", "#947FFF", "#947FFF"];
 const lightGray = "#f3f4f6";
 
 type OrdersChartPoint = {
@@ -208,7 +208,7 @@ export default function SecondChat({ title = "Orders", externalPeriod }: SecondC
   const token = useSelector((state: any) => state.token?.token);
   const { sendHttpRequest } = useHttp();
 
-  const [selected, setSelected] = useState(filterOptions[2]);
+  const [selected, setSelected] = useState(filterOptions[1]);
   const activePeriod = externalPeriod ?? selected;
   const [ordersChartResponse, setOrdersChartResponse] = useState<any>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -351,7 +351,7 @@ export default function SecondChat({ title = "Orders", externalPeriod }: SecondC
     chartPayload?.categoryBreakdown ??
     chartPayload?.category_data ??
     chartPayload?.segments;
-  const displayedSegments = Array.isArray(apiCategories)
+  const displayedSegments = Array.isArray(apiCategories) && apiCategories.length > 0
     ? apiCategories.slice(0, 3).map((category: any, index: number) => ({
         label: String(category?.label ?? category?.name ?? category?.category ?? "Category"),
         value: Number(
@@ -364,12 +364,25 @@ export default function SecondChat({ title = "Orders", externalPeriod }: SecondC
         ) || 0,
         color: COLORS[index % COLORS.length],
       }))
-    : segments;
+    : segments.length > 0
+      ? segments
+      : [
+          { label: "No data", value: 0, color: "#E0E0E0" },
+          { label: "No data", value: 0, color: "#E0E0E0" },
+          { label: "No data", value: 0, color: "#E0E0E0" },
+        ];
   const equalSlices = displayedSegments.map((seg) => ({ ...seg, renderValue: 1 }));
-  const hasData = displayedSegments.length > 0;
   const totalOrders = Number(
     chartPayload?.total_orders ?? chartPayload?.total ?? chartPayload?.count,
   ) || displayedSegments.reduce((sum, segment) => sum + segment.value, 0);
+  const chartHasData = chartPoints.some((point) =>
+    [point.line1, point.line2, point.line3].some(
+      (value) => typeof value === "number" && Number.isFinite(value),
+    ),
+  );
+  const hasCategoryData =
+    totalOrders > 0 || displayedSegments.some((segment) => segment.value > 0);
+  const chartData = chartHasData ? chartPoints : undefined;
 
   return (
     <>
@@ -400,13 +413,17 @@ export default function SecondChat({ title = "Orders", externalPeriod }: SecondC
           <div className="seller-overview-panel w-full h-auto lg:h-[calc(100%-80px)] py-6 px-5 lg:px-8 bg-ffffff circle-shadow rounded-c16 lg:rounded-t-none lg:shadow-none lg:bg-transparent">
 
           <div className="flex w-full max-w-87.5 p-0 m-0 h-fit items-center lg:items-start gap-4 lg:gap-9 mb-4 lg:mb-0">
-            <div className="flex-shrink-0 h-24 w-24 lg:h-c176-69 lg:w-c176-69 flex items-center relative">
+            <div className="flex-shrink-0 h-24 w-24 lg:h-[174.69px] lg:w-[174.69px] flex items-center relative">
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <span className="text-lg lg:text-2xl font-MontserratBold text-[#161616]">{totalOrders}</span>
+                {hasCategoryData && (
+                  <span className="text-lg lg:text-2xl font-MontserratBold text-[#161616]">
+                    {totalOrders}
+                  </span>
+                )}
               </div>
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
-                  {hasData ? (
+                  {hasCategoryData ? (
                     <Pie
                       data={equalSlices}
                       dataKey="renderValue"
@@ -443,16 +460,36 @@ export default function SecondChat({ title = "Orders", externalPeriod }: SecondC
 
             <div className="mt-0 lg:mt-4">
               {displayedSegments.map((seg, i) => (
-                <div key={seg.label} className="w-full lg:max-w-35 flex gap-2 lg:gap-4 items-center">
+                <div key={`${seg.label}-${i}`} className="w-full lg:max-w-35 flex gap-2 lg:gap-4 items-center">
                   <div className="flex items-center gap-1.5 w-full pb-2 lg:pb-3 text-nowrap">
-                    <div className="h-1.5 w-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: seg.color }} />
-                    <p className="text-[10px] lg:text-c10 font-MontserratMedium text-[#666666] lg:text-000000/10 w-full truncate max-w-[90px] lg:max-w-none">{seg.label}</p>
+                    <div
+                      className="h-1.5 w-1.5 rounded-full flex-shrink-0"
+                      style={{
+                        backgroundColor: hasCategoryData ? seg.color : "#E0E0E0",
+                      }}
+                    />
+                    <p
+                      className={`text-[10px] lg:text-c10 font-MontserratMedium w-full truncate max-w-[90px] lg:max-w-none ${
+                        hasCategoryData
+                          ? "text-[#666666] lg:text-000000/10"
+                          : "text-[#C4C4C4]"
+                      }`}
+                    >
+                      {hasCategoryData ? seg.label : "No data"}
+                    </p>
+                    <p
+                      className={`shrink-0 text-right font-MontserratSemiBold text-c12 ${
+                        hasCategoryData ? "" : "text-[#C4C4C4]"
+                      }`}
+                    >
+                      {hasCategoryData ? seg.value : 0}
+                    </p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
-          <MultiLineZigZagChart data={chartPoints} />
+          <MultiLineZigZagChart data={chartData} isEmpty={!hasCategoryData} />
           </div>
         </div>
       ) : (
@@ -505,15 +542,15 @@ export default function SecondChat({ title = "Orders", externalPeriod }: SecondC
 
           <div className="seller-overview-panel w-full h-auto lg:h-[calc(100%-80px)] py-6 px-5 lg:px-8 bg-ffffff rounded-c16 lg:rounded-t-none lg:shadow-none lg:bg-transparent">
             <div className="flex w-full max-w-87.5 p-0 m-0 h-fit items-center lg:items-start gap-4 lg:gap-9 mb-4 lg:mb-0">
-              <div className="flex-shrink-0 h-37.75 w-37.75 lg:h-c176-69 lg:w-c176-69 relative">
-              {hasData && (
+              <div className="flex-shrink-0 h-37.75 w-37.75 lg:h-[174.69px] lg:w-[174.69px] relative">
+              {hasCategoryData && (
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                   <span className="text-lg lg:text-2xl font-MontserratBold text-[#161616]">
                     {totalOrders}
                   </span>
                 </div>
               )}
-              {hasData ? (
+              {hasCategoryData ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie
@@ -555,34 +592,42 @@ export default function SecondChat({ title = "Orders", externalPeriod }: SecondC
             </div>
 
             <div className="mt-0 min-w-0 flex-1 lg:mt-4 lg:max-w-35">
-              {hasData ? (
-                displayedSegments.map((seg, i) => (
-                  <div
-                    key={seg.label}
-                    className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)_31px] items-center gap-2"
-                  >
-                    <div className="flex min-w-0 items-center gap-1.5 pb-2 text-nowrap">
-                      <div
-                        className="h-1.5 w-1.5 rounded-full flex-shrink-0"
-                        style={{ backgroundColor: seg.color }}
-                      />
-                      <p className="min-w-0 max-w-[93px] truncate text-sm font-MontserratNormal md:font-MontserratMedium text-[#666666] lg:text-000000/50">
-                        {seg.label}
-                      </p>
-                    </div>
-                    <div className="hidden w-7.75 shrink-0 text-right md:block">
-                      <p className="font-MontserratSemiBold text-c12">{seg.value}</p>
-                    </div>
+              {displayedSegments.map((seg, i) => (
+                <div
+                  key={`${seg.label}-${i}`}
+                  className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)_31px] items-center gap-2"
+                >
+                  <div className="flex min-w-0 items-center gap-1.5 pb-2 text-nowrap">
+                    <div
+                      className="h-1.5 w-1.5 rounded-full flex-shrink-0"
+                      style={{
+                        backgroundColor: hasCategoryData ? seg.color : "#E0E0E0",
+                      }}
+                    />
+                    <p
+                      className={`min-w-0 max-w-[93px] truncate text-sm font-MontserratNormal md:font-MontserratMedium ${
+                        hasCategoryData
+                          ? "text-[#666666] lg:text-000000/50"
+                          : "text-[#C4C4C4]"
+                      }`}
+                    >
+                      {hasCategoryData ? seg.label : "No data"}
+                    </p>
                   </div>
-                ))
-              ) : (
-                <p className="text-c10 font-MontserratNormal text-000000/30 mt-4">
-                  No orders yet
-                </p>
-              )}
+                  <div className="hidden w-7.75 shrink-0 text-right md:block">
+                    <p
+                      className={`font-MontserratSemiBold text-c12 ${
+                        hasCategoryData ? "" : "text-[#C4C4C4]"
+                      }`}
+                    >
+                      {hasCategoryData ? seg.value : 0}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-          <MultiLineZigZagChart data={chartPoints} />
+          <MultiLineZigZagChart data={chartData} isEmpty={!hasCategoryData} />
           </div>
         </div>
       )}

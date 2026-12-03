@@ -16,7 +16,7 @@ export default function DashBoardHeader() {
       <div className="flex gap-3 items-center">
         <button
           onClick={() => setIsDrawerOpen(true)}
-          className="lg:hidden p-2 hover:bg-white/10 rounded-lg transition-colors"
+          className="md:hidden p-2 hover:bg-white/10 rounded-lg transition-colors"
         >
           <Menu size={32} />
         </button>
@@ -26,7 +26,7 @@ export default function DashBoardHeader() {
         </div>
       </div>
 
-      <div className="hidden lg:flex flex-1 justify-center">
+      <div className="hidden md:flex flex-1 justify-center">
         <NavigationBar />
       </div>
 

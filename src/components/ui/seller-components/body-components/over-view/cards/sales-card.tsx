@@ -4,7 +4,6 @@ import Image from "next/image";
 
 import UsableCard from "./cardUse";
 import RedPointerIcon from "@/assets/Seller/redPointer.svg";
-import WhitePointerIcon from "@/assets/Seller/WhitePointer.svg";
 import { useSelector } from "react-redux";
 
 import { AreaChart, Area, ResponsiveContainer } from "recharts";
@@ -96,19 +95,21 @@ export default function SalesCard({ analytics }: { analytics: any }) {
                 maximumFractionDigits: 0,
               })}
             </h2>
-            <div className="flex items-center justify-center mt-2">
-              <svg
-                width="14"
-                height="10"
-                viewBox="0 0 14 10"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-label={`Sales ${getChangeDirection(change)} ${getChangeValue(change)} vs yesterday`}
-                style={{ transform: getChangeDirection(change) === "up" ? "rotate(180deg)" : undefined }}
-              >
-                <path d="M7 10L0 0H14L7 10Z" fill="white" />
-              </svg>
-            </div>
+            {totalRevenue > 0 && (
+              <div className="flex items-center justify-center mt-2">
+                <svg
+                  width="14"
+                  height="10"
+                  viewBox="0 0 14 10"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-label={`Sales ${getChangeDirection(change)} ${getChangeValue(change)} vs yesterday`}
+                  style={{ transform: getChangeDirection(change) === "up" ? "rotate(180deg)" : undefined }}
+                >
+                  <path d="M7 10L0 0H14L7 10Z" fill="white" />
+                </svg>
+              </div>
+            )}
           </div>
         </div>
 
@@ -151,22 +152,13 @@ export default function SalesCard({ analytics }: { analytics: any }) {
       {/* Desktop Card */}
       <div className="hidden lg:block">
         {isIncomplete ? (
-          <UsableCard title="Sales">
+          <UsableCard title="Sales" isDisabled>
             <div className="mt-4">
-              <div className="flex gap-2.75 text-000000/10 mb-9">
+              <div className="flex gap-2.75 text-000000/10 mb-6">
                 <p className="flex gap-2.5 items-center " >
                   <span className="text-c18 font-MontserratMedium">$</span>
                   <span className="text-5xl font-MontserratSemiBold">0</span>
                 </p>
-                <div className="h-fit mt-3">
-                  <Image
-                    src={WhitePointerIcon}
-                    alt="pointer"
-                    width={16}
-                    height={9}
-                    className="w-4 h-2.25"
-                  />
-                </div>
               </div>
 
               {["Anker shoes", "Ankara dress"].map((label) => (
@@ -185,7 +177,7 @@ export default function SalesCard({ analytics }: { analytics: any }) {
             </div>
           </UsableCard>
         ) : (
-          <UsableCard title="Sales">
+          <UsableCard title="Sales" isDisabled={totalRevenue <= 0}>
             <div className="flex gap-2.75">
               <p className="flex gap-2.5 items-center">
                 <span className="text-c18 font-MontserratMedium">$</span>
@@ -196,16 +188,18 @@ export default function SalesCard({ analytics }: { analytics: any }) {
                   })}
                 </span>
               </p>
-              <div className="flex flex-col">
-                <Image
-                  src={RedPointerIcon}
-                  alt="pointer"
-                  title={`Sales ${getChangeDirection(change)} ${getChangeValue(change)} vs yesterday`}
-                  width={16.5}
-                  height={9}
-                  className={`mt-4 ${getChangeDirection(change) === "up" ? "rotate-180" : ""}`}
-                />
-              </div>
+              {totalRevenue > 0 && (
+                <div className="flex flex-col">
+                  <Image
+                    src={RedPointerIcon}
+                    alt="pointer"
+                    title={`Sales ${getChangeDirection(change)} ${getChangeValue(change)} vs yesterday`}
+                    width={16.5}
+                    height={9}
+                    className={`mt-4 ${getChangeDirection(change) === "up" ? "rotate-180" : ""}`}
+                  />
+                </div>
+              )}
             </div>
 
             {labels.map((label, index) => (

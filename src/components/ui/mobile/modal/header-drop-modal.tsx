@@ -17,7 +17,7 @@ import CategorySkeleton from "@/components/reloadSpinner/CategorySkeleton";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { Button } from "../../Button/Button";
 
-import Logo from "@/assets/Logos/authLogo.svg";
+import Logo from "@/assets/Logos/Digital/SVGs/icon-64px-primary.svg";
 import CloseModal from "@/assets/headerIcon/closeModal.png";
 import CaretDown from "@/assets/headerIcon/caretD.png";
 import Currency from "@/assets/headerIcon/CurrencyCircleDollar.png";

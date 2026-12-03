@@ -39,7 +39,7 @@ import { useTokenExpiration } from "@/hooks/useTokenExpiration";
 import LogoutConfirmModal from "@/components/ui/Modals/LogoutConfirmModal";
 import ConfirmModal from "@/components/ui/Modals/comfirmation-modal";
 import Image from "next/image";
-import LogoPurple from "@/assets/images/logo-purple.svg";
+import LogoPurple from "@/assets/Logos/Digital/SVGs/icon-64px-primary.svg";
 import SearchInput from "@/components/ui/landindPage/Header/SearchInput";
 import DefaultNofication from "@/assets/icons/bellNotification.svg";
 import UserIcon from "@/assets/icons/userIcon.svg";

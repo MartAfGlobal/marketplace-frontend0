@@ -51,15 +51,17 @@ export default function CustomerCard({ analytics }: { analytics: any }) {
           <p className="text-000000 text-base font-MontserratNormal mb-4">Customers</p>
           <div className="flex items-center gap-2 ">
             <h2 className="text-000000 text-2xl font-MontserratSemiBold">{totalCustomers.toLocaleString()}</h2>
-            <div className="flex items-center justify-center ">
-              <Image
-                src={getChangeDirection(change) === "up" ? greenPointerIcon : PointerUp}
-                alt={`Customers ${getChangeDirection(change)} ${getChangeValue(change)} vs yesterday`}
-                width={16}
-                height={9}
-                className={getChangeDirection(change) === "down" ? "rotate-180" : ""}
-              />
-            </div>
+            {totalCustomers > 0 && (
+              <div className="flex items-center justify-center ">
+                <Image
+                  src={getChangeDirection(change) === "up" ? greenPointerIcon : PointerUp}
+                  alt={`Customers ${getChangeDirection(change)} ${getChangeValue(change)} vs yesterday`}
+                  width={16}
+                  height={9}
+                  className={getChangeDirection(change) === "down" ? "rotate-180" : ""}
+                />
+              </div>
+            )}
           </div>
         </div>
         <div className="absolute h-26 w-26  -bottom-10 right-0 opacity-[0.08]">
@@ -70,16 +72,13 @@ export default function CustomerCard({ analytics }: { analytics: any }) {
       {/* Desktop Card */}
       <div className="hidden lg:block">
         {isIncomplete ? (
-          <UsableCard title="Customers">
+          <UsableCard title="Customers" isDisabled>
             <div className="flex gap-2.5">
               <div className="flex items-center gap-2.5">
                 <div className="h-fit w-fit flex-shrink-0">
                   <Image src={inactiveCustomersIcon} alt="box" width={19.5} height={19.5} />
                 </div>
                 <p className="text-c32 font-MontserratSemiBold text-000000/10">0</p>
-              </div>
-              <div className="w-fit h-fit flex-shrink-0 mt-4">
-                <Image src={PointerUp} alt="green pointer" width={18} height={10} />
               </div>
             </div>
             <div className="w-40 h-19 relative mt-6 text-000000/10">
@@ -90,7 +89,7 @@ export default function CustomerCard({ analytics }: { analytics: any }) {
             </div>
           </UsableCard>
         ) : (
-          <UsableCard title="Customers">
+          <UsableCard title="Customers" isDisabled={totalCustomers <= 0}>
             <div className="flex gap-2.5">
               <div className="flex items-center gap-2.5">
                 <div className="h-fit w-fit flex-shrink-0">
@@ -98,15 +97,17 @@ export default function CustomerCard({ analytics }: { analytics: any }) {
                 </div>
                 <p className="text-c32 font-MontserratSemiBold">{totalCustomers.toLocaleString()}</p>
               </div>
-              <div className="w-fit h-fit flex-shrink-0 mt-4">
-                <Image
-                  src={getChangeDirection(change) === "up" ? greenPointerIcon : PointerUp}
-                  alt={`Customers ${getChangeDirection(change)} ${getChangeValue(change)} vs yesterday`}
-                  width={18}
-                  height={10}
-                  className={getChangeDirection(change) === "down" ? "rotate-180" : ""}
-                />
-              </div>
+              {totalCustomers > 0 && (
+                <div className="w-fit h-fit flex-shrink-0 mt-4">
+                  <Image
+                    src={getChangeDirection(change) === "up" ? greenPointerIcon : PointerUp}
+                    alt={`Customers ${getChangeDirection(change)} ${getChangeValue(change)} vs yesterday`}
+                    width={18}
+                    height={10}
+                    className={getChangeDirection(change) === "down" ? "rotate-180" : ""}
+                  />
+                </div>
+              )}
             </div>
             <div className="w-40 h-19 relative mt-6">
               <h1 className="font-MontserratMedium text-c12">Top customers</h1>

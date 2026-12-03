@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 3840 2161" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(1,0,0,1,-4240,-9437)">
+        <g id="RGB-color-pallete" affinity:id="RGB-color pallete" transform="matrix(1,0,0,1,4240,838.676568)">
+            <rect x="0" y="8599" width="3840" height="2160" style="fill:none;"/>
+            <g id="Automatic-Color-Codes" affinity:id="Automatic Color Codes">
+            </g>
+            <g transform="matrix(1.87259,0,0,1.87259,-1686.358912,548.464179)">
+                <g transform="matrix(0.135668,0,0,0.542661,1433.485377,4099.296258)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(106,13,173);"/>
+                </g>
+                <g transform="matrix(0.135668,0,0,0.542661,1654.551817,4099.296258)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(255,113,91);"/>
+                </g>
+                <g transform="matrix(0.135668,0,0,0.542661,1875.618257,4099.296258)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(190,190,190);"/>
+                </g>
+                <g transform="matrix(0.135668,0,0,0.542661,2096.684698,4099.296258)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455"/>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1223.223027,4192.704454)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Medium', 'Red Hat Display';font-weight:500;font-size:38.333px;letter-spacing:0.92px;fill:white;">Ele<tspan style="letter-spacing:1.3px">c</tspan>tric viol<tspan style="letter-spacing:0.34px">e</tspan><tspan style="letter-spacing:0px">t</tspan></text>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1223.223027,4897.095719)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Medium', 'Red Hat Display';font-weight:500;font-size:38.333px;letter-spacing:0.92px;fill:white;">HEX <tspan style="letter-spacing:-3.53px">V</tspan>A<tspan style="letter-spacing:-0.46px">L</tspan>U<tspan style="letter-spacing:0px">E</tspan></text>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1445.709102,4897.095719)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Medium', 'Red Hat Display';font-weight:500;font-size:38.333px;letter-spacing:0.92px;fill:white;">HEX <tspan style="letter-spacing:-3.53px">V</tspan>A<tspan style="letter-spacing:-0.46px">L</tspan>U<tspan style="letter-spacing:0px">E</tspan></text>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1666.701822,4897.095719)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Medium', 'Red Hat Display';font-weight:500;font-size:38.333px;letter-spacing:0.92px;fill:white;">HEX <tspan style="letter-spacing:-3.53px">V</tspan>A<tspan style="letter-spacing:-0.46px">L</tspan>U<tspan style="letter-spacing:0px">E</tspan></text>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1890.749848,4897.095719)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Medium', 'Red Hat Display';font-weight:500;font-size:38.333px;letter-spacing:0.92px;fill:white;">HEX <tspan style="letter-spacing:-3.53px">V</tspan>A<tspan style="letter-spacing:-0.46px">L</tspan>U<tspan style="letter-spacing:0px">E</tspan></text>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1223.223027,4921.792754)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Medium', 'Red Hat Display';font-weight:500;font-size:38.333px;letter-spacing:0.92px;fill:white;">#6A0<tspan style="letter-spacing:-0.46px">D</tspan>A<tspan style="letter-spacing:0px">D</tspan></text>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1445.709102,4921.792754)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Medium', 'Red Hat Display';font-weight:500;font-size:38.333px;letter-spacing:0.92px;fill:white;">#FF<tspan style="letter-spacing:1.34px">7</tspan>15<tspan style="letter-spacing:0px">B</tspan></text>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1666.701822,4921.792754)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Medium', 'Red Hat Display';font-weight:500;font-size:38.333px;letter-spacing:0.92px;fill:white;">#BEBEB<tspan style="letter-spacing:0px">E</tspan></text>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1890.749848,4921.792754)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Medium', 'Red Hat Display';font-weight:500;font-size:38.333px;letter-spacing:0.92px;fill:white;">#00000<tspan style="letter-spacing:0px">0</tspan></text>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1223.942722,4950.441313)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Regular', 'Red Hat Display';font-size:26.495px;letter-spacing:0.64px;fill:white;">RGB: 106 13 17<tspan style="letter-spacing:0px">3</tspan></text>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1446.428798,4950.441313)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Regular', 'Red Hat Display';font-size:26.495px;letter-spacing:0.64px;fill:white;">RGB: 2<tspan style="letter-spacing:0.24px">5</tspan>5 113 <tspan style="letter-spacing:0.37px">9</tspan><tspan style="letter-spacing:0px">1</tspan></text>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1667.421518,4950.441313)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Regular', 'Red Hat Display';font-size:26.495px;letter-spacing:0.64px;fill:white;">RGB: 190 190 19<tspan style="letter-spacing:0px">0</tspan></text>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1891.469543,4950.441313)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Regular', 'Red Hat Display';font-size:26.495px;letter-spacing:0.64px;fill:white;">RGB: 2<tspan style="letter-spacing:0.24px">5</tspan>5 2<tspan style="letter-spacing:0.24px">5</tspan>5 2<tspan style="letter-spacing:0.24px">5</tspan><tspan style="letter-spacing:0px">5</tspan></text>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1445.496465,4189.204118)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Medium', 'Red Hat Display';font-weight:500;font-size:38.333px;letter-spacing:0.92px;fill:white;"><tspan style="letter-spacing:0.34px">C</tspan>o<tspan style="letter-spacing:0.04px">r</tspan>al punc<tspan style="letter-spacing:0px">h</tspan></text>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1667.028957,4192.720811)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Medium', 'Red Hat Display';font-weight:500;font-size:38.333px;letter-spacing:0.92px;fill:white;">Sl<tspan style="letter-spacing:0.34px">a</tspan><tspan style="letter-spacing:0.57px">t</tspan>e as<tspan style="letter-spacing:0px">h</tspan></text>
+                </g>
+                <g transform="matrix(0.426701,0,0,0.426701,1890.537211,4189.204118)">
+                    <text x="672.346px" y="734.414px" style="font-family:'RedHatDisplay-Medium', 'Red Hat Display';font-weight:500;font-size:38.333px;letter-spacing:0.92px;fill:white;">Carbon eclip<tspan style="letter-spacing:1.11px">s</tspan><tspan style="letter-spacing:0px">e</tspan></text>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,1622.215598,4860.004496)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(106,13,173);"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,1622.215598,4927.294434)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(106,13,173);"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,1622.215598,4994.584373)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(131,53,187);"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,1843.208318,4994.584373)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(255,113,91);"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,2064.348479,4994.584373)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(190,190,190);"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,2285.341198,4994.584373)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,1622.215598,5061.874311)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(156,94,200);"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,1843.208318,5061.874311)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(255,137,118);"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,2064.348479,5061.874311)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(201,201,201);"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,2285.341198,5061.874311)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(43,43,43);"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,1622.215598,5129.164249)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(181,134,214);"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,1843.208318,5129.164249)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(255,184,173);"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,2064.348479,5129.164249)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(223,223,223);"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,2285.341198,5129.164249)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:rgb(128,128,128);"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,1622.215598,5196.454187)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:white;"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,1843.208318,5196.454187)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:white;"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,2064.348479,5196.454187)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:white;"/>
+                </g>
+                <g transform="matrix(0.041296,0,0,0.043796,2285.341198,5196.454187)">
+                    <rect x="370.382" y="662.852" width="1629.471" height="1536.455" style="fill:white;"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

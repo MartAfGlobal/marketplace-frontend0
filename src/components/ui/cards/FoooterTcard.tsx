@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image"
-import Logo from "@/assets/images/logo.svg"
+import Logo from "@/assets/Logos/Digital/SVGs/Logo-horizontal-white-no-tagline.svg"
 import Link from "next/link"
 import Twitter from "@/assets/socialIcons/twitter.svg"
 import Tiktok from "@/assets/socialIcons/TiktokLogo.png"
@@ -26,10 +26,9 @@ export default function FooterTCard (){
 
     return(
         <div className="flex justify-between mb-c32 items-center">
-            <div className="flex gap-2 md:gap-c24 ">
-                <Image src={Logo} height={49.8} width={40.58} alt="logo" className="hidden md:flex"/>
-                <Image src={Logo} height={32} width={26.08} alt="logo" className="md:hidden"/>
-                <h1 className="font-MontserratBold text-c17 md:text-c28  text-f0f0f ">MARTAF</h1>
+            <div className="flex items-center">
+                <Image src={Logo} height={66} width={170} alt="Martaf" className="hidden md:flex"/>
+                <Image src={Logo} height={43} width={110} alt="Martaf" className="md:hidden"/>
             </div>
              <div className="flex items-center gap-c32 ">
                 <p className="font-MontserratSemiBold text-c20 hidden md:flex text-f0f0f">Follow Us:</p>
